@@ -6,5 +6,9 @@ import { AuthProvider } from "./context/Auth.jsx";
 import "./index.css";
 
 createRoot(document.getElementById("root")).render(
-  <BrowserRouter><AuthProvider><App /></AuthProvider></BrowserRouter>
+  <BrowserRouter>
+    <AuthProvider>
+      <App />
+    </AuthProvider>
+  </BrowserRouter>,
 );

@@ -1,4 +1,11 @@
-import { Link, NavLink, Navigate, Route, Routes, useNavigate } from "react-router-dom";
+import {
+  Link,
+  NavLink,
+  Navigate,
+  Route,
+  Routes,
+  useNavigate,
+} from "react-router-dom";
 import { useAuth } from "./context/Auth.jsx";
 import Browse from "./pages/Browse.jsx";
 import Auth from "./pages/Auth.jsx";
@@ -19,23 +26,60 @@ export default function App() {
   const nav = useNavigate();
   return (
     <>
-      <header><div className="wrap bar">
-        <Link to="/" className="brand">Campus <span>Lost &amp; Found</span></Link>
-        <NavLink to="/">Browse</NavLink>
-        {user && <NavLink to="/report">Report item</NavLink>}
-        {user && <NavLink to="/mine">My activity</NavLink>}
-        {user?.role === "Admin" && <NavLink to="/admin">Admin</NavLink>}
-        {user ? <button onClick={() => { logout(); nav("/"); }}>Log out ({user.name.split(" ")[0]})</button>
-              : <Link to="/login" className="btn p">Log in</Link>}
-      </div></header>
+      <header>
+        <div className="wrap bar">
+          <Link to="/" className="brand">
+            Campus <span>Lost &amp; Found</span>
+          </Link>
+          <NavLink to="/">Browse</NavLink>
+          {user && <NavLink to="/report">Report item</NavLink>}
+          {user && <NavLink to="/mine">My activity</NavLink>}
+          {user?.role === "Admin" && <NavLink to="/admin">Admin</NavLink>}
+          {user ? (
+            <button
+              onClick={() => {
+                logout();
+                nav("/");
+              }}
+            >
+              Log out ({user.name.split(" ")[0]})
+            </button>
+          ) : (
+            <Link to="/login" className="btn p">
+              Log in
+            </Link>
+          )}
+        </div>
+      </header>
       <main className="wrap">
         <Routes>
           <Route path="/" element={<Browse />} />
           <Route path="/login" element={<Auth />} />
           <Route path="/register" element={<Auth register />} />
-          <Route path="/report" element={<Guard><Report /></Guard>} />
-          <Route path="/mine" element={<Guard><Mine /></Guard>} />
-          <Route path="/admin" element={<Guard role="Admin"><Admin /></Guard>} />
+          <Route
+            path="/report"
+            element={
+              <Guard>
+                <Report />
+              </Guard>
+            }
+          />
+          <Route
+            path="/mine"
+            element={
+              <Guard>
+                <Mine />
+              </Guard>
+            }
+          />
+          <Route
+            path="/admin"
+            element={
+              <Guard role="Admin">
+                <Admin />
+              </Guard>
+            }
+          />
           <Route path="*" element={<Navigate to="/" replace />} />
         </Routes>
       </main>
